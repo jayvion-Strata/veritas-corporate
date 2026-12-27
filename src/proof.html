@@ -1,0 +1,21 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Proof | {{NAME}}</title><meta name="description" content="A real stuck point review, how it was checked, and what it does not prove."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
+<h1>One real review, and its limits</h1>
+<p class="lead">{{NAME}} is new and has no client results yet. This is a review of {{PROOF_APP}}, done from its public code.</p>
+<h2>What the review found</h2>
+<p>The setup checklist tells new users they have finished a task they never started.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Stuck point</th><th>Cause</th><th>Smallest fix</th></tr></thead><tbody>
+<tr><td data-l="Stuck point">"Create Purchase Invoice" is ticked after the user makes a sales invoice. A user who makes only a purchase invoice gets no tick.</td><td data-l="Cause">Design. The code counts the wrong type of invoice.</td><td data-l="Smallest fix">Correct one line of code</td></tr>
+<tr><td data-l="Stuck point">Some setup steps are ticked as soon as the page is opened.</td><td data-l="Cause">Design. Opening counts as finishing.</td><td data-l="Smallest fix">Tick after a change is saved</td></tr>
+<tr><td data-l="Stuck point">The first sales invoice is card 9 of 12.</td><td data-l="Cause">Design or skill. This needs testing with users.</td><td data-l="Smallest fix">A shorter path and one lesson</td></tr>
+<tr><td data-l="Stuck point">A bank name is required before the app can be used.</td><td data-l="Cause">Design. This needs testing with users.</td><td data-l="Smallest fix">Allow "add later"</td></tr>
+</tbody></table></div>
+<p><strong>Only one of the four might need a lesson.</strong> Selling this company a set of training videos would have wasted its money.</p>
+<h2>How it was checked</h2>
+<ul><li>A code analysis tool mapped the checklist screen.</li><li>The screen's own logic was run with test data. One sales invoice and no purchase invoices ticked both steps.</li></ul>
+<h2>The live test on this site</h2>
+<p>The billing test on the home page is a browser copy of our own Python checker. The two gave the same answer in all 20,000 random cases we compared.</p>
+<h2>What this does not prove</h2>
+<ul><li>No real user has been watched yet, so the effect on users is a prediction.</li><li>The review tested the public code, not the installed app.</li><li>It does not show that a fix improves use. We test for that before and after each job.</li></ul>
+<div class="row"><a class="btn" href="index.html#contact">Ask for a review</a></div>
+</main>
+<footer><div class="w"><p>{{NAME}} is run by {{PERSON}}, a final-year Bachelor of Education student in {{TOWN}}. AI tools are used in the work, and a person checks every finding.</p><p><a href="privacy.html">Privacy</a> | <a href="terms.html">How we work together</a> | <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p></div></footer></body></html>

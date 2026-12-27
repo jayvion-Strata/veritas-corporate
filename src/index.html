@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>{{NAME}} | Find where people get stuck</title><meta name="description" content="People have the tools, but not the skills to use them well. {{NAME}} finds the exact step where they get stuck, then fixes it."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
+<h1>Find the exact step where people get stuck</h1>
+<p class="lead">People have the tools, but not the skills to use them well. We find the step that stops them, work out why, and make the smallest fix.</p>
+<div class="row"><a class="btn" href="#contact">Ask for a review</a><a class="btn s" href="#demo">Try the live test</a></div>
+
+<h2 id="demo">See how it works: find the mistake</h2>
+<p>A customer is ending a yearly contract early. Work out what they should be paid. If you slip, the test often tells you which step went wrong, not just that the answer is wrong.</p>
+<div class="card">
+<dl id="case"></dl>
+<p><strong>Rules:</strong> find the unused part of the contract. Take off the 20% ending fee, then the signing credit, because they left before day 180. Add 15% VAT to what is left. Round each step to the cent.</p>
+<label for="ans">Final payment ($)</label><input id="ans" inputmode="decimal" autocomplete="off" placeholder="For example 12345.67">
+<div class="row"><button class="btn" id="check" type="button">Check my answer</button><button class="btn s" id="mistake" type="button">Show a common mistake</button><button class="btn s" id="next" type="button">New case</button></div>
+<div id="out" class="msg" role="status" aria-live="polite"></div>
+</div>
+
+<h2>Not every problem needs training</h2>
+<p>Fixing the wrong cause wastes money, so we diagnose first.</p>
+<div class="grid">
+<div class="card"><h3>The design misleads them</h3>Change the screen.</div>
+<div class="card"><h3>They don't know the step</h3>One 60-second lesson.</div>
+<div class="card"><h3>They forget it</h3>A checklist or a hint.</div>
+<div class="card"><h3>They go back to the old way</h3>A reminder, with the manager's support.</div>
+</div>
+
+<h2 id="prices">Prices</h2>
+<p>You pay for one project at a time. There is no monthly contract.</p>
+<div class="grid">
+<div class="card"><h3>1. Stuck point review</h3><p class="price">{{REVIEW_PRICE}}</p><p class="small">For our first three clients. After that, {{REVIEW_LATER}}.</p><p>For one product and one task.</p><ul><li>Up to five stuck points, with evidence</li><li>The likely cause of each one</li><li>One finished fix, such as a 60-second lesson</li></ul></div>
+<div class="card"><h3>2. Fix project</h3><p class="price">{{FIX_PRICE}}</p><p class="small">For our first three clients. After that, {{FIX_LATER}}.</p><p>After a review, we fix what we found. It takes two weeks, with a final test seven days later.</p><ul><li>Up to five fixes: lessons, checklists, or screen changes written up for your developers</li><li>A test with up to five people before, straight after and seven days later</li><li>A short report on what changed</li></ul></div>
+</div>
+<p><strong>For agencies:</strong> you can offer both under your own name and set your own price. Companies in South Africa can ask for a price in rand.</p>
+<p><a href="proof.html">See a real review</a> before you decide.</p>
+
+<h2 id="contact">Ask for a review</h2>
+<p>Tell us where people get stuck. We only look at software that you own or have permission to share.</p>
+<form id="enquiry" class="card" data-email="{{EMAIL}}" data-url="{{ENQUIRY_URL}}">
+<label for="name">Your name</label><input id="name" name="name" maxlength="100" autocomplete="name" required>
+<label for="email">Email address</label><input id="email" name="email" type="email" maxlength="200" autocomplete="email" required>
+<label for="role">I work for</label><select id="role" name="role"><option>A software company</option><option>An agency</option><option>A business that uses the software</option></select>
+<label for="product">Product name or web address</label><input id="product" name="product" maxlength="200" required>
+<label for="stuck">What are people trying to do, and where do they stop?</label><textarea id="stuck" name="stuck" maxlength="2000" required></textarea>
+<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<p class="small">Please don't include passwords or customer data. See our <a href="privacy.html">privacy note</a>.</p>
+<button class="btn" id="send" type="submit">Send enquiry</button>
+<div id="sent" class="msg" role="status" aria-live="polite"></div>
+</form>
+</main>
+<footer><div class="w"><p>{{NAME}} is run by {{PERSON}}, a final-year Bachelor of Education student in {{TOWN}}. AI tools are used in the work, and a person checks every finding.</p><p><a href="privacy.html">Privacy</a> | <a href="terms.html">How we work together</a> | <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p></div></footer><script type="module" src="app.js"></script></body></html>
