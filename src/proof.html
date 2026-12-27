@@ -1,17 +1,6 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Proof | {{NAME}}</title><meta name="description" content="A real review of a real app: what was found, how it was checked, and what we can't claim yet."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
-<h1>The app said "done". The user hadn't started.</h1>
-<p class="lead">We're new, so there are no testimonials here. This is the work instead: a review of {{PROOF_APP}}, done from its public code.</p>
-<h2>What the review found</h2>
-<p>One sales invoice ticks off two jobs in the setup checklist. The second job never happened.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Stuck point</th><th>Cause</th><th>Smallest fix</th></tr></thead><tbody>
-<tr><td data-l="Stuck point">"Create Purchase Invoice" is ticked after the user makes a sales invoice. A user who makes only a purchase invoice gets no tick.</td><td data-l="Cause">Design. The code counts the wrong type of invoice.</td><td data-l="Smallest fix">Correct one line of code</td></tr>
-<tr><td data-l="Stuck point">Some setup steps are ticked as soon as the page is opened.</td><td data-l="Cause">Design. Opening counts as finishing.</td><td data-l="Smallest fix">Tick after a change is saved</td></tr>
-<tr><td data-l="Stuck point">The first sales invoice is card 9 of 12.</td><td data-l="Cause">Design or skill. This needs testing with users.</td><td data-l="Smallest fix">A shorter path and one lesson</td></tr>
-<tr><td data-l="Stuck point">A bank name is required before the app can be used.</td><td data-l="Cause">Design. This needs testing with users.</td><td data-l="Smallest fix">Allow "add later"</td></tr>
-</tbody></table></div>
-<p><strong>Only one of the four might need a lesson.</strong> Selling this company a set of training videos would have wasted its money.</p>
-<h2>How it was checked</h2>
-<ul><li>A code analysis tool mapped the checklist screen.</li><li>The screen's own logic was run with test data. One sales invoice and no purchase invoices ticked both steps.</li></ul>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Proof | {{NAME}}</title><meta name="description" content="Try our method on a small test, see it used on public data, and read what we can't claim yet."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
+<h1>See how we find the step</h1>
+<p class="lead">We're new, so there are no client results or testimonials here yet. What you can do is try our method, and see it used on public data.</p>
 <h2 id="demo">See which step went wrong</h2>
 <p>This small test shows how we look at a mistake. A customer ends a yearly contract early, and someone works out the refund.</p>
 <div class="card">
@@ -36,7 +25,7 @@
 <p><strong>What one step could be worth.</strong> Say 1 in 10 of the people who stopped between shipping and payment had carried on, and 77% of them then bought, like the others who gave payment details. That is about 305 more buyers, or 7% more. This is an estimate, not a result.</p>
 <ul><li>The numbers show where people stopped, not why. Watching five people use the product helps find the reason.</li><li>The records have gaps. 4,058 people reached checkout with no cart step recorded, so the first loss could be as low as 73%.</li></ul>
 <h2>What we can't claim yet</h2>
-<ul><li>The shop numbers are a public sample. They say nothing about our own clients.</li><li>No real user has been watched yet, so the effect on users is a prediction.</li><li>The review tested the public code, not the installed app.</li><li>It does not show that a fix improves use. We test for that before and after each job.</li></ul>
+<ul><li>The shop numbers are a public sample. They say nothing about our own clients.</li><li>No client has used us yet, and we have not watched real users yet.</li><li>Nothing here shows that a fix improves use. We test for that before and after each fix project.</li></ul>
 <div class="row"><a class="btn" href="index.html#contact">Ask for a review</a></div>
 </main>
 <footer><div class="w"><p>{{NAME}} is run by {{PERSON}}, a final-year Bachelor of Education student in {{TOWN}}. AI tools are used in the work, and a person checks every finding.</p><p><a href="privacy.html">Privacy</a> | <a href="terms.html">How we work together</a> | <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p></div></footer><script type="module" src="app.js"></script></body></html>

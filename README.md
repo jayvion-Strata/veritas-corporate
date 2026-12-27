@@ -1,6 +1,6 @@
 # Business website
 
-A small website with a live billing test, one real review and an enquiry form.
+A small website with a cost calculator, a live billing test, a sample report on public data and an enquiry form.
 
 ## Change the name, email or prices
 

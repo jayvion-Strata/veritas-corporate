@@ -12,4 +12,4 @@ input:focus,textarea:focus,select:focus,.btn:focus-visible,a:focus-visible{outli
 .scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;background:#fff}th,td{text-align:left;vertical-align:top;padding:12px;border-bottom:1px solid var(--line)}th{background:#eef2f7}
 .hp{position:absolute;left:-9999px}footer{margin-top:64px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;padding:20px 0 40px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:4px 12px}.stack td::before{content:attr(data-l) ": ";font-weight:700}}
-.num{max-width:280px}.facts p{margin:0 0 14px}.facts p:last-child{margin:0}.facts strong{display:block;font-size:15px;color:var(--mute)}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-weight:600;color:var(--acc);padding:8px 0}
+.num{max-width:280px}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-weight:600;color:var(--acc);padding:8px 0}
