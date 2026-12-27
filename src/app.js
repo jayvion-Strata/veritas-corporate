@@ -9,7 +9,17 @@ function fresh(first){c=first?{acv:36500,days:73,credit:2500}:{acv:r(25,85)*1000
 function check(){const v=$('ans').value.replace(/[$,\s]/g,'');if(!/^\d{1,9}(\.\d+)?$/.test(v))return say($('out'),'bad',['Type an amount first, using numbers only.']);
  const k=audit(c,Math.round(parseFloat(v)*100));k==='PASS'?say($('out'),'ok',['Correct, to the cent.','You used every rule in the right order.']):say($('out'),'bad',[MSG[k][0],MSG[k][1],'Next step: '+MSG[k][2]])}
 $('check').onclick=check;$('ans').onkeydown=e=>{if(e.key==='Enter')check()};$('next').onclick=()=>fresh();
-$('mistake').onclick=()=>{const k=['ERR_ML_01','ERR_ML_02','ERR_ML_03'][n++%3];$('ans').value=(solve(c)[k]/100).toFixed(2);check()};fresh(true);
+$('mistake').onclick=()=>{const k=['ERR_ML_01','ERR_ML_02','ERR_ML_03'][n++%3],v=solve(c)[k]/100;$('ans').value=v.toFixed(2);check();const p=document.createElement('p');p.textContent='Someone typed '+f(v)+'. This is what they would see:';$('out').prepend(p)};fresh(true);
+
+// Cost of a stuck step: 1 in 20 of the people who stopped, rounded down
+const num=i=>{const v=$(i).value.replace(/[$,\s]/g,'');return /^\d{1,9}(\.\d{1,2})?$/.test(v)?parseFloat(v):NaN},whole=x=>x.toLocaleString('en-US'),money=x=>'$'+x.toLocaleString('en-US',{maximumFractionDigits:2,minimumFractionDigits:Number.isInteger(x)?0:2});
+function cost(){const s=num('su'),d=num('fin'),pay=num('pay'),o=$('lost');
+ if([s,d,pay].some(Number.isNaN)||!Number.isInteger(s)||!Number.isInteger(d))return say(o,'bad',['Fill in all three, using numbers only.']);
+ if(d>s)return say(o,'bad',['More people finished than signed up.','Check the first two numbers.']);
+ const stop=s-d,back=Math.floor(stop/20);
+ if(!back||!pay)return say(o,'ok',[whole(stop)+(stop===1?' person stops':' people stop')+' every month.','That is too few to put a fair number on. A review may not pay for itself yet.']);
+ say(o,'bad',[whole(stop)+' people stop every month.','If 1 in 20 of them carried on and paid, that is '+whole(back)+(back===1?' more customer':' more customers')+', worth '+money(back*pay)+' a month.','Kept for a year, that one month of sign-ups is worth '+money(back*pay*12)+'.','This is an estimate from your numbers, not a promise.'])}
+['su','fin','pay'].forEach(i=>$(i).oninput=cost);cost();
 
 const form=$('enquiry'),note=$('sent'),EMAIL=form.dataset.email,URL_=form.dataset.url;
 form.addEventListener('submit',async e=>{e.preventDefault();if(!form.reportValidity())return;

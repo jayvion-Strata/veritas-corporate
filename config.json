@@ -6,6 +6,7 @@
   "ENQUIRY_URL": "",
   "REVIEW_PRICE": "$500",
   "REVIEW_LATER": "$1,800",
+  "REVIEW_VALUE": "If a customer pays you $100 a month, keeping one for five months covers it.",
   "FIX_PRICE": "$2,500",
   "FIX_LATER": "$5,000",
   "PROOF_APP": "an open-source accounting app",

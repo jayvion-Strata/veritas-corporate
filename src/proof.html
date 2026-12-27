@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Proof | {{NAME}}</title><meta name="description" content="A real stuck point review, how it was checked, and what it does not prove."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
-<h1>One real review, and its limits</h1>
-<p class="lead">{{NAME}} is new and has no client results yet. This is a review of {{PROOF_APP}}, done from its public code.</p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Proof | {{NAME}}</title><meta name="description" content="A real review of a real app: what was found, how it was checked, and what we can't claim yet."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
+<h1>The app said "done". The user hadn't started.</h1>
+<p class="lead">We're new, so there are no testimonials here. This is the work instead: a review of {{PROOF_APP}}, done from its public code.</p>
 <h2>What the review found</h2>
-<p>The setup checklist tells new users they have finished a task they never started.</p>
+<p>One sales invoice ticks off two jobs in the setup checklist. The second job never happened.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Stuck point</th><th>Cause</th><th>Smallest fix</th></tr></thead><tbody>
 <tr><td data-l="Stuck point">"Create Purchase Invoice" is ticked after the user makes a sales invoice. A user who makes only a purchase invoice gets no tick.</td><td data-l="Cause">Design. The code counts the wrong type of invoice.</td><td data-l="Smallest fix">Correct one line of code</td></tr>
 <tr><td data-l="Stuck point">Some setup steps are ticked as soon as the page is opened.</td><td data-l="Cause">Design. Opening counts as finishing.</td><td data-l="Smallest fix">Tick after a change is saved</td></tr>
@@ -23,7 +23,7 @@
 </tbody></table></div>
 <p><strong>What one step could be worth.</strong> Say 1 in 10 of the people who stopped between shipping and payment had carried on, and 77% of them then bought, like the others who gave payment details. That is about 305 more buyers, or 7% more. This is an estimate, not a result.</p>
 <ul><li>The numbers show where people stopped, not why. Watching five people use the product helps find the reason.</li><li>The records have gaps. 4,058 people reached checkout with no cart step recorded, so the first loss could be as low as 73%.</li></ul>
-<h2>What this does not prove</h2>
+<h2>What we can't claim yet</h2>
 <ul><li>The shop numbers are a public sample. They say nothing about our own clients.</li><li>No real user has been watched yet, so the effect on users is a prediction.</li><li>The review tested the public code, not the installed app.</li><li>It does not show that a fix improves use. We test for that before and after each job.</li></ul>
 <div class="row"><a class="btn" href="index.html#contact">Ask for a review</a></div>
 </main>
