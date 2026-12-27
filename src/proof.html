@@ -14,8 +14,17 @@
 <ul><li>A code analysis tool mapped the checklist screen.</li><li>The screen's own logic was run with test data. One sales invoice and no purchase invoices ticked both steps.</li></ul>
 <h2>The live test on this site</h2>
 <p>The billing test on the home page is a browser copy of our own Python checker. The two gave the same answer in all 20,000 random cases we compared.</p>
+<h2>Sample: finding the step where people stop</h2>
+<p><strong>This is practice data, not a client result.</strong> Google publishes a <a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset" rel="noopener">scrambled sample</a> from the Google Merchandise Store, an online shop, for November 2020 to January 2021. We used it to show how a review picks the step to test first. Google has no link with {{NAME}}.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>People at this step</th><th>Did not reach the next step</th></tr></thead><tbody>
+<tr><td data-l="Step">Viewed a product, then added to cart</td><td data-l="People at this step">61,252</td><td data-l="Did not reach the next step">48,713 (80%)</td></tr>
+<tr><td data-l="Step">Gave shipping details, then payment details</td><td data-l="People at this step">9,714</td><td data-l="Did not reach the next step">3,965 (41%)</td></tr>
+<tr><td data-l="Step">Gave payment details, then bought</td><td data-l="People at this step">5,751</td><td data-l="Did not reach the next step">1,333 (23%)</td></tr>
+</tbody></table></div>
+<p><strong>What one step could be worth.</strong> Say 1 in 10 of the people who stopped between shipping and payment had carried on, and 77% of them then bought, like the others who gave payment details. That is about 305 more buyers, or 7% more. This is an estimate, not a result.</p>
+<ul><li>The numbers show where people stopped, not why. Watching five people use the product helps find the reason.</li><li>The records have gaps. 4,058 people reached checkout with no cart step recorded, so the first loss could be as low as 73%.</li></ul>
 <h2>What this does not prove</h2>
-<ul><li>No real user has been watched yet, so the effect on users is a prediction.</li><li>The review tested the public code, not the installed app.</li><li>It does not show that a fix improves use. We test for that before and after each job.</li></ul>
+<ul><li>The shop numbers are a public sample. They say nothing about our own clients.</li><li>No real user has been watched yet, so the effect on users is a prediction.</li><li>The review tested the public code, not the installed app.</li><li>It does not show that a fix improves use. We test for that before and after each job.</li></ul>
 <div class="row"><a class="btn" href="index.html#contact">Ask for a review</a></div>
 </main>
 <footer><div class="w"><p>{{NAME}} is run by {{PERSON}}, a final-year Bachelor of Education student in {{TOWN}}. AI tools are used in the work, and a person checks every finding.</p><p><a href="privacy.html">Privacy</a> | <a href="terms.html">How we work together</a> | <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p></div></footer></body></html>
