@@ -12,8 +12,20 @@
 <p><strong>Only one of the four might need a lesson.</strong> Selling this company a set of training videos would have wasted its money.</p>
 <h2>How it was checked</h2>
 <ul><li>A code analysis tool mapped the checklist screen.</li><li>The screen's own logic was run with test data. One sales invoice and no purchase invoices ticked both steps.</li></ul>
-<h2>The live test on this site</h2>
-<p>The billing test on the home page is a browser copy of our own Python checker. The two gave the same answer in all 20,000 random cases we compared.</p>
+<h2 id="demo">See which step went wrong</h2>
+<p>This small test shows how we look at a mistake. A customer ends a yearly contract early, and someone works out the refund.</p>
+<div class="card">
+<dl id="case"></dl>
+<button class="btn" id="mistake" type="button">Show me a wrong answer</button>
+<div id="out" class="msg" role="status" aria-live="polite"></div>
+<details><summary>Try it yourself</summary>
+<p><strong>Rules:</strong> find the unused part of the contract. Take off the 20% ending fee, then the signing credit, because they left before day 180. Add 15% VAT to what is left. Round each step to the cent.</p>
+<label for="ans">Final payment ($)</label><input class="num" id="ans" inputmode="decimal" autocomplete="off" placeholder="For example 12345.67">
+<div class="row"><button class="btn s" id="check" type="button">Check my answer</button><button class="btn s" id="next" type="button">New numbers</button></div>
+</details>
+</div>
+
+<p>This test is a browser copy of our own Python checker. The two gave the same answer in all 20,000 random cases we compared.</p>
 <h2>Sample: finding the step where people stop</h2>
 <p><strong>This is practice data, not a client result.</strong> Google publishes a <a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset" rel="noopener">scrambled sample</a> from the Google Merchandise Store, an online shop, for November 2020 to January 2021. We used it to show how a review picks the step to test first. Google has no link with {{NAME}}.</p>
 <div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>People at this step</th><th>Did not reach the next step</th></tr></thead><tbody>
@@ -27,4 +39,4 @@
 <ul><li>The shop numbers are a public sample. They say nothing about our own clients.</li><li>No real user has been watched yet, so the effect on users is a prediction.</li><li>The review tested the public code, not the installed app.</li><li>It does not show that a fix improves use. We test for that before and after each job.</li></ul>
 <div class="row"><a class="btn" href="index.html#contact">Ask for a review</a></div>
 </main>
-<footer><div class="w"><p>{{NAME}} is run by {{PERSON}}, a final-year Bachelor of Education student in {{TOWN}}. AI tools are used in the work, and a person checks every finding.</p><p><a href="privacy.html">Privacy</a> | <a href="terms.html">How we work together</a> | <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p></div></footer></body></html>
+<footer><div class="w"><p>{{NAME}} is run by {{PERSON}}, a final-year Bachelor of Education student in {{TOWN}}. AI tools are used in the work, and a person checks every finding.</p><p><a href="privacy.html">Privacy</a> | <a href="terms.html">How we work together</a> | <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p></div></footer><script type="module" src="app.js"></script></body></html>

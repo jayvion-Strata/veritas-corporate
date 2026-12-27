@@ -1,10 +1,10 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>{{NAME}} | They signed up. Then they got stuck.</title><meta name="description" content="People have the tools, but not the skills to use them well. {{NAME}} finds the exact step that stops them, works out why, and makes the smallest fix."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
 <h1>They signed up. Then they got stuck.</h1>
-<p class="lead">People have the tools, but not the skills to use them well. We find the exact step that stops them, work out why, and make the smallest fix.</p>
+<p class="lead">People have the tools, but not the skills to use them well. Sometimes they need a lesson. Sometimes the software is misleading them. We find the exact step, the real reason and the smallest fix.</p>
 <div class="row"><a class="btn" href="#found">See one we found</a><a class="btn s" href="#contact">Ask for a review</a></div>
 
 <h2 id="found">The app said "done". The user hadn't started.</h2>
-<p>We reviewed {{PROOF_APP}}. A new user makes one sales invoice, and the setup checklist ticks off two jobs: the sales invoice, and a purchase invoice they never made.</p>
+<p>We reviewed the public code of {{PROOF_APP}}. A new user makes one sales invoice, and the setup checklist ticks off two jobs: the sales invoice, and a purchase invoice they never made.</p>
 <div class="card facts">
 <p><strong>What the user sees</strong>A finished step.</p>
 <p><strong>What is wrong</strong>One line of code counts the wrong type of invoice.</p>
@@ -18,22 +18,10 @@
 <label for="su">New sign-ups a month</label><input class="num" id="su" inputmode="numeric" autocomplete="off" value="200">
 <label for="fin">How many finish their first real task?</label><input class="num" id="fin" inputmode="numeric" autocomplete="off" value="75">
 <label for="pay">What a customer pays you a month ($)</label><input class="num" id="pay" inputmode="decimal" autocomplete="off" value="100">
+<label for="odds">If they got through, how many of the rest would pay?</label><select class="num" id="odds"><option value="100">1 in 100</option><option value="50">1 in 50</option><option value="20" selected>1 in 20</option><option value="10">1 in 10</option></select>
 <div id="lost" class="msg" role="status" aria-live="polite"></div>
 </div>
 <p class="small">The example uses 37.5%. That is the average share of new users who got to the useful part of the product, across 62 software companies in a <a href="https://userpilot.com/blog/activation-rate-benchmark/" rel="noopener">2025 Userpilot report</a>. Userpilot sells onboarding software.</p>
-
-<h2 id="demo">See which step went wrong</h2>
-<p>This is how we look at your product. A customer ends a yearly contract early, and someone works out the refund.</p>
-<div class="card">
-<dl id="case"></dl>
-<button class="btn" id="mistake" type="button">Show me a wrong answer</button>
-<div id="out" class="msg" role="status" aria-live="polite"></div>
-<details><summary>Try it yourself</summary>
-<p><strong>Rules:</strong> find the unused part of the contract. Take off the 20% ending fee, then the signing credit, because they left before day 180. Add 15% VAT to what is left. Round each step to the cent.</p>
-<label for="ans">Final payment ($)</label><input class="num" id="ans" inputmode="decimal" autocomplete="off" placeholder="For example 12345.67">
-<div class="row"><button class="btn s" id="check" type="button">Check my answer</button><button class="btn s" id="next" type="button">New numbers</button></div>
-</details>
-</div>
 
 <h2>First we ask why</h2>
 <p>A good teacher finds out why someone is stuck before choosing a lesson. We do the same with software, because the wrong fix wastes your money.</p>
@@ -49,9 +37,9 @@
 <p>One project, one price. No monthly contract.</p>
 <div class="grid">
 <div class="card"><h3>1. Find it</h3><p class="price">{{REVIEW_PRICE}}</p><p class="small">For our first three clients. Then {{REVIEW_LATER}}.</p><p>You get up to five stuck points in one product and one task, each with evidence and a likely cause. We also finish one fix for you, such as a 60-second lesson.</p><p><strong>No stuck point with evidence? You get your money back.</strong></p><p class="small">{{REVIEW_VALUE}}</p></div>
-<div class="card"><h3>2. Fix it, then test it</h3><p class="price">{{FIX_PRICE}}</p><p class="small">For our first three clients. Then {{FIX_LATER}}.</p><p>After a review, we spend two weeks on up to five fixes: lessons, checklists, or screen changes written up for your developers.</p><p><strong>You see the before and after.</strong> We test with up to five people before, straight after and seven days later, and report what changed.</p><p class="small">You pay half before we start and half when the fixes are delivered.</p></div>
+<div class="card"><h3>2. Fix it, then test it</h3><p class="price">{{FIX_PRICE}}</p><p class="small">For our first three clients. Then {{FIX_LATER}}.</p><p>After a review, we spend two weeks on up to five fixes: lessons, checklists, or screen changes written up for your developers.</p><p><strong>You see the before and after.</strong> We watch up to five people you invite, before the fixes, straight after and seven days later. Then we report what changed.</p><p class="small">You pay half before we start and half when the fixes are delivered.</p></div>
 </div>
-<p><strong>Why less for the first three?</strong> We're new, and we want real results to show. For comparison, <a href="https://www.twine.net/blog/what-is-a-ux-audit-costs-process-and-who-to-hire/" rel="noopener">Twine, a freelance marketplace</a>, puts a review of one user path at about $1,000 to $5,000.</p>
+<p><strong>Why less for the first three?</strong> We're new, and we want real results to show.</p>
 <p><strong>For agencies:</strong> offer both under your own name and set your own price. Companies in South Africa can ask for a price in rand.</p>
 
 <h2 id="contact">Where do your people get stuck?</h2>
