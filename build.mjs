@@ -13,7 +13,11 @@ for(const f of assets){
   const s=link(read(f)),h=createHash('sha256').update(s).digest('hex').slice(0,10);
   names[f]=f.replace('.','.'+h+'.');fs.writeFileSync('dist/'+names[f],s);
 }
-for(const f of fs.readdirSync('src').filter(f=>!assets.includes(f))){
+for(const f of fs.readdirSync('src').filter(f=>f.endsWith('.webp'))){ // pictures are copied as they are
+  const b=fs.readFileSync('src/'+f),h=createHash('sha256').update(b).digest('hex').slice(0,10);
+  names[f]=f.replace('.','.'+h+'.');fs.writeFileSync('dist/'+names[f],b);
+}
+for(const f of fs.readdirSync('src').filter(f=>!(f in names))){
   let s=read(f);
   if(f.endsWith('.html')) s=link(s.replace(/\{\{([A-Z_]+)\}\}/g,(m,k)=>{if(!(k in c))throw new Error('Missing in config.json: '+k+' ('+f+')');return esc(c[k])}));
   fs.writeFileSync('dist/'+f,s);

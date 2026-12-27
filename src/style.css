@@ -13,3 +13,6 @@ input:focus,textarea:focus,select:focus,.btn:focus-visible,a:focus-visible{outli
 .hp{position:absolute;left:-9999px}footer{margin-top:64px;border-top:1px solid var(--line);color:var(--mute);font-size:15px;padding:20px 0 40px}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:block;padding:12px 0;border-bottom:1px solid var(--line)}.stack td{display:block;border:0;padding:4px 12px}.stack td::before{content:attr(data-l) ": ";font-weight:700}}
 .num{max-width:280px}details{margin-top:18px;border-top:1px solid var(--line);padding-top:14px}summary{cursor:pointer;font-weight:600;color:var(--acc);padding:8px 0}
+figure{margin:0;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}figure img{display:block;width:100%;height:auto}figcaption{padding:14px 16px;font-size:16px;border-top:1px solid var(--line)}
+.sub{margin:36px 0 8px}ol{padding-left:24px}li{margin:6px 0}tbody th{width:190px}
+@media(max-width:600px){.stack tbody th{display:block;width:auto;border:0;background:none;padding:4px 12px 0}.stack td:not([data-l])::before{content:none}}

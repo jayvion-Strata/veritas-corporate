@@ -1,6 +1,38 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Proof | {{NAME}}</title><meta name="description" content="Try our method on a small test, see it used on public data, and read what we can't claim yet."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
-<h1>See how we find the step</h1>
-<p class="lead">We're new, so there are no client results or testimonials here yet. What you can do is try our method, and see it used on public data.</p>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Proof | {{NAME}}</title><meta name="description" content="A real finding in a live app that you can repeat in about a minute, the code behind it, and what we can't claim yet."></head><body><header class="bar"><div class="w"><a class="logo" href="index.html">{{NAME}}</a><nav aria-label="Main"><a href="index.html#prices">Prices</a><a href="proof.html">Proof</a><a href="index.html#contact">Contact</a></nav></div></header><main class="w">
+<h1>Don't take our word for it. Check it.</h1>
+<p class="lead">We're new, so there are no client results or testimonials here yet. Here is a real finding in a live app instead. You can repeat it in about a minute.</p>
+<h2>The tour says to reach zero. New users are already there.</h2>
+<p>Actual Budget is a free budgeting app. We chose it because anyone can open it and read its code. It has no link with {{NAME}}, and its makers have not confirmed this finding.</p>
+<div class="grid">
+<figure><img src="proof-1.webp" width="494" height="446" alt="Step 3 of 8 in the tour says: aim to bring To Budget to zero. Above it, To Budget already shows 0.00."><figcaption><strong>New user, no account added.</strong> Step 3 says to bring "To Budget" to zero. It already shows 0.00.</figcaption></figure>
+<figure><img src="proof-4.webp" width="494" height="446" alt="The same step 3 after adding an account. To Budget now shows 900.00."><figcaption><strong>Same step, account added first.</strong> We added 1,000 and gave 100 to Food. Now 900.00 is left, and the same words make sense.</figcaption></figure>
+</div>
+<h3 class="sub">Repeat it yourself</h3>
+<ol>
+<li>On a computer, open <a href="https://demo.actualbudget.org" rel="noopener">demo.actualbudget.org</a> in a private window. There is no password. The tour doesn't run on phones.</li>
+<li>Click <strong>Start budgeting</strong>. If it asks for a name, click <strong>Create budget</strong>.</li>
+<li>Click <strong>Take the tour</strong>, then <strong>Next</strong> twice. Compare step 3 with the number above it.</li>
+<li>Close the tour, click the amount next to Food, type 100 and press Enter. The total turns red and says <strong>"Overbudgeted: -100.00"</strong>.</li>
+</ol>
+<h3 class="sub">What we would report</h3>
+<table class="stack"><tbody>
+<tr><th>Where</th><td>Step 3 of 8 in the new user tour. Step 4 then tells people to give money to a category, but there is no money yet.</td></tr>
+<tr><th>Cause</th><td>The software, not the person. Money only appears after you add an account, and the tour gets to that at step 7. <a href="https://github.com/actualbudget/actual/blob/v26.12.0/packages/desktop-client/src/components/tour/steps.tsx#L145-L218" rel="noopener">See the order in the code</a>.</td></tr>
+<tr><th>How we checked the cause</th><td>We added an account first and played the same tour again. The confusing part went away.</td></tr>
+<tr><th>Smallest fix</th><td>Add one sentence to step 3: "If it shows zero now, add your first account and your money will appear here."</td></tr>
+<tr><th>Why not just move step 7 up?</th><td>Clicking "Add account" ends the tour, so people would miss the rest. <a href="https://github.com/actualbudget/actual/blob/v26.12.0/packages/desktop-client/src/components/tour/TourHost.ts#L102-L108" rel="noopener">See that code</a>.</td></tr>
+<tr><th>How to test the fix</th><td>Ask five new users to budget 100 for food, before and after the change. Count how many finish without help.</td></tr>
+</tbody></table>
+<p class="small">Checked on 27 December 2026 in version 26.12.0, and again from a clean start in that day's newest build. The app may change later. The code links stay fixed to version 26.12.0. Pictures show Actual Budget, copyright James Long, used under the <a href="https://github.com/actualbudget/actual/blob/v26.12.0/LICENSE.txt" rel="noopener">MIT licence</a>.</p>
+<h2>Sample: finding the step where people stop</h2>
+<p><strong>This is practice data, not a client result.</strong> Google publishes a <a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset" rel="noopener">scrambled sample</a> from the Google Merchandise Store, an online shop, for November 2020 to January 2021. We used it to show how a review picks the step to test first. Google has no link with {{NAME}}.</p>
+<div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>People at this step</th><th>Did not reach the next step</th></tr></thead><tbody>
+<tr><td data-l="Step">Viewed a product, then added to cart</td><td data-l="People at this step">61,252</td><td data-l="Did not reach the next step">48,713 (80%)</td></tr>
+<tr><td data-l="Step">Gave shipping details, then payment details</td><td data-l="People at this step">9,714</td><td data-l="Did not reach the next step">3,965 (41%)</td></tr>
+<tr><td data-l="Step">Gave payment details, then bought</td><td data-l="People at this step">5,751</td><td data-l="Did not reach the next step">1,333 (23%)</td></tr>
+</tbody></table></div>
+<p><strong>What one step could be worth.</strong> Say 1 in 10 of the people who stopped between shipping and payment had carried on, and 77% of them then bought, like the others who gave payment details. That is about 305 more buyers, or 7% more. This is an estimate, not a result.</p>
+<ul><li>The numbers show where people stopped, not why. Watching five people use the product helps find the reason.</li><li>The records have gaps. 4,058 people reached checkout with no cart step recorded, so the first loss could be as low as 73%.</li></ul>
 <h2 id="demo">See which step went wrong</h2>
 <p>This small test shows how we look at a mistake. A customer ends a yearly contract early, and someone works out the refund.</p>
 <div class="card">
@@ -15,17 +47,8 @@
 </div>
 
 <p>This test is a browser copy of our own Python checker. The two gave the same answer in all 20,000 random cases we compared.</p>
-<h2>Sample: finding the step where people stop</h2>
-<p><strong>This is practice data, not a client result.</strong> Google publishes a <a href="https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset" rel="noopener">scrambled sample</a> from the Google Merchandise Store, an online shop, for November 2020 to January 2021. We used it to show how a review picks the step to test first. Google has no link with {{NAME}}.</p>
-<div class="scroll"><table class="stack"><thead><tr><th>Step</th><th>People at this step</th><th>Did not reach the next step</th></tr></thead><tbody>
-<tr><td data-l="Step">Viewed a product, then added to cart</td><td data-l="People at this step">61,252</td><td data-l="Did not reach the next step">48,713 (80%)</td></tr>
-<tr><td data-l="Step">Gave shipping details, then payment details</td><td data-l="People at this step">9,714</td><td data-l="Did not reach the next step">3,965 (41%)</td></tr>
-<tr><td data-l="Step">Gave payment details, then bought</td><td data-l="People at this step">5,751</td><td data-l="Did not reach the next step">1,333 (23%)</td></tr>
-</tbody></table></div>
-<p><strong>What one step could be worth.</strong> Say 1 in 10 of the people who stopped between shipping and payment had carried on, and 77% of them then bought, like the others who gave payment details. That is about 305 more buyers, or 7% more. This is an estimate, not a result.</p>
-<ul><li>The numbers show where people stopped, not why. Watching five people use the product helps find the reason.</li><li>The records have gaps. 4,058 people reached checkout with no cart step recorded, so the first loss could be as low as 73%.</li></ul>
 <h2>What we can't claim yet</h2>
-<ul><li>The shop numbers are a public sample. They say nothing about our own clients.</li><li>No client has used us yet, and we have not watched real users yet.</li><li>Nothing here shows that a fix improves use. We test for that before and after each fix project.</li></ul>
+<ul><li>No client has used us yet.</li><li>We found the Actual Budget problem by using the app and reading its code. We haven't watched real users, so we can't say how many people it confuses.</li><li>The shop numbers are a public sample. They say nothing about our own clients.</li><li>Nothing here shows that a fix improves use. We test for that before and after each fix project.</li></ul>
 <div class="row"><a class="btn" href="index.html#contact">Ask for a review</a></div>
 </main>
 <footer><div class="w"><p>{{NAME}} is run by {{PERSON}}, a final-year Bachelor of Education student in {{TOWN}}. AI tools are used in the work, and a person checks every finding.</p><p><a href="privacy.html">Privacy</a> | <a href="terms.html">How we work together</a> | <a href="mailto:{{EMAIL}}">{{EMAIL}}</a></p></div></footer><script type="module" src="app.js"></script></body></html>
